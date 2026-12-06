@@ -3,252 +3,376 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سایت کلاس ما</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>کلاس من | پنل آموزشی</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg: #f3f6fb;
-      --card: #ffffff;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
       --text: #172033;
-      --muted: #64748b;
-      --border: #dce3ee;
+      --muted: #718096;
+      --border: #e5eaf2;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
       --green: #15803d;
+      --green-soft: #dcfce7;
       --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --orange: #c2410c;
+      --orange-soft: #ffedd5;
+      --radius: 20px;
+      --shadow: 0 12px 35px rgba(15, 23, 42, .06);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
       line-height: 1.8;
     }
 
-    header {
-      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .app-header {
       color: white;
-      padding: 24px 16px;
-      text-align: center;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(129,140,248,.35), transparent 30%),
+        linear-gradient(130deg, #111827, #312e81 70%, #4338ca);
+      padding: 22px 18px 34px;
     }
 
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 25px;
+    .header-inner, main {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
     }
 
-    header p {
-      margin: 0;
-      opacity: .9;
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    main {
-      width: min(100% - 24px, 1000px);
-      margin: 22px auto 40px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: rgba(255,255,255,.14);
+      font-size: 24px;
+    }
+
+    .brand h1 { margin: 0; font-size: 20px; }
+    .brand p { margin: 0; color: #c7d2fe; font-size: 12px; }
+
+    .header-pill {
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      background: rgba(255,255,255,.09);
+      color: #e0e7ff;
+      font-size: 12px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 20px;
+      align-items: end;
+      margin-top: 30px;
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.5;
+    }
+
+    .hero p { margin: 0; color: #dbeafe; max-width: 600px; }
+
+    .hero-note {
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 15px;
+      color: #e0e7ff;
+      font-size: 13px;
+    }
+
+    main { margin-top: -17px; padding-bottom: 45px; }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 16px #0f172a08;
     }
 
-    h2, h3 {
-      margin-top: 0;
-    }
+    .card-heading h2, .card-heading h3 { margin: 0; }
+    .card-heading h2 { font-size: 19px; }
+    .card-heading p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 
-    h2 {
-      font-size: 20px;
-    }
-
-    h3 {
-      font-size: 17px;
+    .eyebrow {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .3px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    label {
+    .field label {
       display: block;
       margin-bottom: 6px;
+      font-size: 13px;
       font-weight: bold;
-      font-size: 14px;
-    }
-
-    input, select, textarea, button {
-      font: inherit;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: white;
+      min-width: 0;
+      border: 1px solid #dbe2ee;
+      background: #fff;
+      border-radius: 12px;
+      padding: 11px 13px;
       color: var(--text);
+      outline: none;
     }
 
-    textarea {
-      min-height: 90px;
-      resize: vertical;
+    input:focus, select:focus, textarea:focus {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px #4f46e51a;
     }
 
-    button, .button-link {
+    textarea { min-height: 110px; resize: vertical; }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       border: 0;
-      border-radius: 10px;
-      padding: 10px 15px;
+      border-radius: 12px;
+      padding: 11px 16px;
+      min-height: 44px;
       background: var(--primary);
       color: white;
-      cursor: pointer;
-      text-decoration: none;
       font-weight: bold;
-      transition: .15s;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s, background .15s;
     }
 
-    button:hover, .button-link:hover {
-      background: var(--primary-dark);
-    }
-
-    button.secondary {
-      background: #e8eef8;
-      color: #1e293b;
-    }
-
-    button.danger {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    button.success {
-      background: #dcfce7;
-      color: #166534;
-    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: scale(.98); }
+    .btn.secondary { background: #eef2f7; color: #334155; }
+    .btn.secondary:hover { background: #e2e8f0; }
+    .btn.green { background: var(--green); }
+    .btn.red { background: var(--red); }
+    .btn.orange { background: var(--orange); }
+    .btn.small { min-height: 35px; padding: 6px 10px; font-size: 12px; }
+    .btn.full { width: 100%; }
 
     .button-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 9px;
+      margin-top: 14px;
     }
 
-    .hidden {
-      display: none !important;
+    .muted { color: var(--muted); font-size: 12px; }
+    .hidden { display: none !important; }
+
+    .role-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
+    .role-option {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .role-option.active {
+      background: var(--primary-soft);
+      border-color: #a5b4fc;
+      color: var(--primary-dark);
+      font-weight: bold;
+    }
+
+    .role-option strong { display: block; font-size: 22px; }
+    .role-option span { font-size: 12px; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 20px 0 12px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 10px;
+      background: var(--primary);
     }
 
     .subject-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
     }
 
     .subject-button {
-      min-height: 62px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       background: white;
       color: var(--text);
-      border: 1px solid var(--border);
-      text-align: center;
+      padding: 13px 10px;
+      min-height: 78px;
+      cursor: pointer;
+      text-align: right;
+      transition: .15s;
     }
 
-    .subject-button.active {
-      background: #dbeafe;
-      color: #1d4ed8;
-      border-color: #93c5fd;
-    }
-
-    .student-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin: 8px 0;
-      background: #fff;
-    }
-
-    .student-row span {
-      overflow-wrap: anywhere;
-    }
-
-    .attendance-options {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .attendance-options button {
-      padding: 7px 10px;
-      font-size: 13px;
-    }
-
-    .attendance-options .selected-present {
-      background: #16a34a;
-      color: white;
-    }
-
-    .attendance-options .selected-absent {
-      background: #dc2626;
-      color: white;
-    }
-
-    .attendance-options .selected-unknown {
-      background: #475569;
-      color: white;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .stat {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat strong {
+    .subject-button .subject-icon {
       display: block;
-      font-size: 24px;
+      font-size: 22px;
+      margin-bottom: 4px;
     }
+
+    .subject-button .subject-name { font-size: 13px; font-weight: bold; }
+    .subject-button.active {
+      background: var(--primary-soft);
+      border-color: #a5b4fc;
+      color: var(--primary-dark);
+      box-shadow: inset 0 0 0 1px #a5b4fc;
+    }
+
+    .subject-button:hover { border-color: #a5b4fc; }
+
+    .tool-panel {
+      background: linear-gradient(145deg, #fff, #f8faff);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .tool-panel h3 { margin: 0 0 8px; font-size: 17px; }
+    .tool-panel p { margin-top: 0; color: var(--muted); font-size: 13px; }
 
     .tool-result {
-      background: #f8fafc;
       border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 13px;
       margin-top: 12px;
       overflow-wrap: anywhere;
     }
 
+    .student-row, .attendance-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-top: 9px;
+      background: #fff;
+    }
+
+    .student-name { font-weight: bold; overflow-wrap: anywhere; }
+    .student-meta { color: var(--muted); font-size: 11px; }
+
+    .status-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    .status-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .status-btn.present.active { background: var(--green-soft); color: var(--green); border-color: #86efac; }
+    .status-btn.absent.active { background: var(--red-soft); color: var(--red); border-color: #fca5a5; }
+    .status-btn.unknown.active { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .stat {
+      padding: 14px 10px;
+      text-align: center;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .stat strong { display: block; font-size: 25px; line-height: 1.5; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .stat.present strong { color: var(--green); }
+    .stat.absent strong { color: var(--red); }
+    .stat.unknown strong { color: #64748b; }
+
+    .report-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .report-card h4 { margin: 0; font-size: 14px; }
+    .report-card p { margin: 4px 0; color: var(--muted); font-size: 12px; }
+
     .canvas-wrap {
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       overflow: hidden;
       background: white;
     }
@@ -261,176 +385,254 @@
       cursor: crosshair;
     }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      padding: 15px;
-      font-size: 13px;
+    .color-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    input[type="color"] { width: 52px; height: 42px; padding: 4px; }
+
+    .notice {
+      padding: 12px 14px;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-top: 12px;
     }
 
-    @media (max-width: 520px) {
-      header h1 {
-        font-size: 21px;
-      }
+    .status-message {
+      margin-top: 12px;
+      color: var(--green);
+      font-size: 13px;
+      min-height: 24px;
+    }
 
-      .card {
-        padding: 14px;
-      }
+    footer { padding: 10px 15px 25px; text-align: center; color: var(--muted); font-size: 12px; }
 
-      .student-row {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-note { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 17px; }
+      .student-row, .attendance-row { align-items: flex-start; flex-direction: column; }
+      .status-buttons { width: 100%; }
+      .status-btn { flex: 1; }
+    }
+
+    @media (max-width: 420px) {
+      .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats { gap: 6px; }
+      .stat { padding: 10px 5px; }
+      .stat strong { font-size: 21px; }
+      .header-pill { display: none; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>سایت کلاس ما</h1>
-    <p>اطلاع‌رسانی و حضور‌وغیاب کلاس</p>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="topline">
+        <div class="brand">
+          <div class="brand-mark">📚</div>
+          <div>
+            <h1>کلاس من</h1>
+            <p>پنل آموزشی و مدیریت کلاس</p>
+          </div>
+        </div>
+        <div class="header-pill">نسخه موبایل‌پسند</div>
+      </div>
+      <div class="hero">
+        <div>
+          <h2>همه چیز کلاس،<br>در یک جای ساده.</h2>
+          <p>درس‌ها، ابزارهای آموزشی و حضور‌وغیاب کلاس را یک‌جا مدیریت کن.</p>
+        </div>
+        <div class="hero-note">
+          اطلاعات این نسخه در مرورگر همین دستگاه ذخیره می‌شود. برای استفاده مشترک چند دستگاه، به پایگاه داده و ورود امن نیاز است.
+        </div>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section class="card">
-      <h2>ورود به سایت</h2>
-      <div class="grid">
+    <section class="card" id="loginCard">
+      <div class="card-heading">
         <div>
-          <label for="roleSelect">نقش شما</label>
-          <select id="roleSelect">
-            <option value="student">دانش‌آموز</option>
-            <option value="representative">نماینده کلاس</option>
-          </select>
+          <span class="eyebrow">شروع کار</span>
+          <h2>ورود به کلاس</h2>
+          <p>نقش خودت را انتخاب کن و نامت را وارد کن.</p>
         </div>
-        <div>
-          <label for="currentName">نام شما</label>
-          <input id="currentName" placeholder="نام و نام خانوادگی">
-        </div>
+      </div>
+
+      <div class="role-choice">
+        <button type="button" class="role-option active" data-role="student">
+          <strong>🎒</strong>
+          <span>دانش‌آموز</span>
+        </button>
+        <button type="button" class="role-option" data-role="representative">
+          <strong>🧑‍💼</strong>
+          <span>نماینده کلاس</span>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="userName">نام و نام خانوادگی</label>
+        <input id="userName" autocomplete="name" placeholder="نامت را وارد کن">
       </div>
       <div class="button-row">
-        <button id="enterBtn">ورود</button>
-        <button id="resetLocalBtn" class="secondary">پاک‌کردن اطلاعات این دستگاه</button>
+        <button class="btn full" id="loginBtn">ورود به پنل ←</button>
       </div>
-      <p class="muted">
-        اطلاعات این نسخه در مرورگر همین دستگاه ذخیره می‌شود و به‌صورت خودکار بین گوشی‌های مختلف همگام نمی‌شود.
-      </p>
+      <div class="notice">
+        انتخاب نقش در این نسخه فقط برای نمایش پنل است و احراز هویت یا رمز عبور واقعی ندارد.
+      </div>
     </section>
 
     <section id="studentPanel" class="hidden">
       <div class="card">
-        <h2>بخش دانش‌آموز</h2>
-        <p id="studentWelcome"></p>
-        <h3>درس‌ها</h3>
-        <div id="studentSubjectButtons" class="subject-grid"></div>
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">پنل دانش‌آموز</span>
+            <h2 id="studentGreeting">سلام!</h2>
+            <p>یک درس را انتخاب کن تا ابزارهای آن را ببینی.</p>
+          </div>
+          <button class="btn secondary small" id="studentLogout">خروج</button>
+        </div>
+        <div class="subject-grid" id="studentSubjects"></div>
       </div>
 
-      <div id="subjectTools" class="card">
-        <h2 id="subjectTitle">ابزار درس</h2>
-        <div id="subjectToolContent"></div>
+      <div class="card">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">ابزار آموزشی</span>
+            <h2 id="studentToolTitle">درس را انتخاب کن</h2>
+            <p>ابزارها و پیوندهای مرتبط با درس انتخاب‌شده.</p>
+          </div>
+        </div>
+        <div id="studentToolContent" class="tool-panel">
+          <p>برای شروع، یکی از درس‌های بالا را انتخاب کن.</p>
+        </div>
       </div>
     </section>
 
     <section id="representativePanel" class="hidden">
       <div class="card">
-        <h2>پنل نماینده کلاس</h2>
-        <p id="representativeWelcome"></p>
-
-        <h3>افزودن دانش‌آموز</h3>
-        <div class="grid">
+        <div class="card-heading">
           <div>
+            <span class="eyebrow">مدیریت کلاس</span>
+            <h2 id="representativeGreeting">پنل نماینده</h2>
+            <p>فهرست دانش‌آموزان را مدیریت کن و حضور‌وغیاب را ثبت کن.</p>
+          </div>
+          <button class="btn secondary small" id="representativeLogout">خروج</button>
+        </div>
+
+        <div class="section-label">افزودن دانش‌آموز</div>
+        <div class="grid">
+          <div class="field">
             <label for="newStudentName">نام دانش‌آموز</label>
             <input id="newStudentName" placeholder="نام و نام خانوادگی">
           </div>
-          <div style="align-self:end">
-            <button id="addStudentBtn">افزودن</button>
+          <div class="field">
+            <label for="newStudentClass">کلاس / توضیح (اختیاری)</label>
+            <input id="newStudentClass" placeholder="مثلاً ۸/۲">
           </div>
         </div>
+        <div class="button-row">
+          <button class="btn" id="addStudentBtn">＋ افزودن دانش‌آموز</button>
+        </div>
 
-        <h3 style="margin-top:22px">فهرست دانش‌آموزان</h3>
+        <div class="section-label">فهرست دانش‌آموزان</div>
         <div id="studentList"></div>
       </div>
 
       <div class="card">
-        <h2>ثبت حضور‌وغیاب</h2>
-        <div class="grid">
+        <div class="card-heading">
           <div>
+            <span class="eyebrow">ثبت روزانه</span>
+            <h2>حضور‌وغیاب کلاس</h2>
+            <p>برای هر درس و تاریخ، وضعیت جداگانه ثبت می‌شود.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
             <label for="attendanceDate">تاریخ</label>
             <input id="attendanceDate" type="date">
           </div>
-          <div>
+          <div class="field">
             <label for="attendanceSubject">درس</label>
             <select id="attendanceSubject"></select>
           </div>
         </div>
 
-        <div class="button-row">
-          <button id="markAllPresentBtn" class="success">همه حاضر</button>
-          <button id="markAllUnknownBtn" class="secondary">پاک‌کردن وضعیت‌ها</button>
+        <div class="stats">
+          <div class="stat present"><strong id="presentCount">0</strong><span>حاضر</span></div>
+          <div class="stat absent"><strong id="absentCount">0</strong><span>غایب</span></div>
+          <div class="stat unknown"><strong id="unknownCount">0</strong><span>نامشخص</span></div>
         </div>
 
-        <div id="attendanceList" style="margin-top:12px"></div>
+        <div class="button-row">
+          <button class="btn green small" id="allPresentBtn">همه حاضر</button>
+          <button class="btn secondary small" id="allUnknownBtn">پاک‌کردن وضعیت‌ها</button>
+        </div>
+
+        <div id="attendanceList"></div>
 
         <div class="button-row">
-          <button id="saveAttendanceBtn">ذخیره حضور‌وغیاب</button>
-          <button id="downloadAttendanceBtn" class="secondary">دانلود گزارش TXT</button>
+          <button class="btn" id="saveAttendanceBtn">ذخیره حضور‌وغیاب</button>
+          <button class="btn secondary" id="downloadTxtBtn">دانلود گزارش TXT</button>
         </div>
-        <p id="attendanceMessage" class="muted"></p>
+        <div id="attendanceMessage" class="status-message"></div>
       </div>
 
       <div class="card">
-        <h2>گزارش حضور‌وغیاب</h2>
-        <div id="attendanceReport"></div>
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">گزارش‌ها</span>
+            <h2>گزارش‌های ذخیره‌شده</h2>
+            <p>گزارش‌های ثبت‌شده برای درس‌ها و تاریخ‌های مختلف.</p>
+          </div>
+        </div>
+        <div id="attendanceReports"></div>
       </div>
     </section>
   </main>
 
-  <footer>سایت کلاس ما</footer>
+  <footer>کلاس من · ابزار ساده برای کلاس</footer>
 
   <script>
-    const STORAGE_KEY = "schoolSiteData_v2";
+    const STORAGE_KEY = "classroom_main_v1";
 
     const subjects = [
-      "ریاضی",
-      "علوم",
-      "مطالعات اجتماعی",
-      "هدیه‌های آسمان",
-      "عربی",
-      "قرآن",
-      "زبان انگلیسی",
-      "تفکر و پژوهش",
-      "فارسی",
-      "نگارش",
-      "کار و فناوری",
-      "هنر",
-      "ورزش"
+      { name: "ریاضی", icon: "➗" },
+      { name: "علوم", icon: "🧪" },
+      { name: "مطالعات اجتماعی", icon: "🌍" },
+      { name: "هدیه‌های آسمان", icon: "🌱" },
+      { name: "عربی", icon: "🔤" },
+      { name: "قرآن", icon: "📖" },
+      { name: "زبان انگلیسی", icon: "🔠" },
+      { name: "تفکر و پژوهش", icon: "💡" },
+      { name: "فارسی", icon: "✍️" },
+      { name: "نگارش", icon: "📝" },
+      { name: "کار و فناوری", icon: "💻" },
+      { name: "هنر", icon: "🎨" },
+      { name: "ورزش", icon: "⚽" }
     ];
 
-    const defaultData = {
-      students: [],
-      attendance: {}
-    };
-
+    const defaultData = { students: [], attendance: {} };
     let data = loadData();
-    let currentUser = "";
-    let selectedStudentSubject = "ریاضی";
-    let attendanceStatuses = {};
+    let selectedRole = "student";
+    let selectedSubject = "ریاضی";
+    let statuses = {};
 
     function loadData() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (!saved) return structuredClone(defaultData);
-
         const parsed = JSON.parse(saved);
         return {
           students: Array.isArray(parsed.students) ? parsed.students : [],
           attendance: parsed.attendance && typeof parsed.attendance === "object"
-            ? parsed.attendance
-            : {}
+            ? parsed.attendance : {}
         };
       } catch {
-        return {
-          students: [],
-          attendance: {}
-        };
+        return { students: [], attendance: {} };
       }
     }
 
@@ -438,77 +640,98 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     }
 
-    function makeId() {
+    function id() {
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     }
 
-    function todayString() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, "0");
-      const day = String(now.getDate()).padStart(2, "0");
-      return `${year}-${month}-${day}`;
-    }
-
     function escapeHTML(value) {
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
     }
 
-    function getStudentById(id) {
-      return data.students.find(student => student.id === id);
+    function today() {
+      const date = new Date();
+      return [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
+      ].join("-");
     }
 
-    function showMessage(elementId, message) {
-      document.getElementById(elementId).textContent = message;
+    function getStudent(studentId) {
+      return data.students.find(student => student.id === studentId);
     }
 
-    function enterSite() {
-      const role = document.getElementById("roleSelect").value;
-      const name = document.getElementById("currentName").value.trim();
+    function setMessage(message, color = "") {
+      const element = document.getElementById("attendanceMessage");
+      element.textContent = message;
+      element.style.color = color || "var(--green)";
+    }
 
+    document.querySelectorAll(".role-option").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedRole = button.dataset.role;
+        document.querySelectorAll(".role-option").forEach(item => {
+          item.classList.toggle("active", item === button);
+        });
+      });
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", login);
+    document.getElementById("userName").addEventListener("keydown", event => {
+      if (event.key === "Enter") login();
+    });
+
+    function login() {
+      const name = document.getElementById("userName").value.trim();
       if (!name) {
-        alert("لطفاً نام خود را وارد کن.");
+        alert("لطفاً نامت را وارد کن.");
         return;
       }
 
-      currentUser = name;
-
+      document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("studentPanel").classList.add("hidden");
       document.getElementById("representativePanel").classList.add("hidden");
 
-      if (role === "representative") {
+      if (selectedRole === "representative") {
         document.getElementById("representativePanel").classList.remove("hidden");
-        document.getElementById("representativeWelcome").textContent =
-          `خوش آمدی ${currentUser}.`;
-        renderStudentList();
+        document.getElementById("representativeGreeting").textContent = `خوش آمدی، ${name}`;
+        renderStudents();
         renderAttendance();
-        renderAttendanceReport();
+        renderReports();
       } else {
         document.getElementById("studentPanel").classList.remove("hidden");
-        document.getElementById("studentWelcome").textContent =
-          `خوش آمدی ${currentUser}.`;
-        renderStudentSubjectButtons();
+        document.getElementById("studentGreeting").textContent = `سلام ${name}، خوش آمدی!`;
+        renderSubjectButtons();
         renderSubjectTool();
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderStudentSubjectButtons() {
-      const container = document.getElementById("studentSubjectButtons");
-      container.innerHTML = "";
+    function logout() {
+      document.getElementById("loginCard").classList.remove("hidden");
+      document.getElementById("studentPanel").classList.add("hidden");
+      document.getElementById("representativePanel").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
+    document.getElementById("studentLogout").addEventListener("click", logout);
+    document.getElementById("representativeLogout").addEventListener("click", logout);
+
+    function renderSubjectButtons() {
+      const container = document.getElementById("studentSubjects");
+      container.innerHTML = "";
       subjects.forEach(subject => {
         const button = document.createElement("button");
-        button.className = "subject-button" +
-          (subject === selectedStudentSubject ? " active" : "");
-        button.textContent = subject;
+        button.className = "subject-button" + (selectedSubject === subject.name ? " active" : "");
+        button.innerHTML = `
+          <span class="subject-icon">${subject.icon}</span>
+          <span class="subject-name">${escapeHTML(subject.name)}</span>
+        `;
         button.addEventListener("click", () => {
-          selectedStudentSubject = subject;
-          renderStudentSubjectButtons();
+          selectedSubject = subject.name;
+          renderSubjectButtons();
           renderSubjectTool();
         });
         container.appendChild(button);
@@ -516,467 +739,518 @@
     }
 
     function renderSubjectTool() {
-      const title = document.getElementById("subjectTitle");
-      const content = document.getElementById("subjectToolContent");
-      title.textContent = selectedStudentSubject;
-      content.innerHTML = "";
+      document.getElementById("studentToolTitle").textContent = selectedSubject;
+      const content = document.getElementById("studentToolContent");
 
-      if (selectedStudentSubject === "ریاضی") {
+      if (selectedSubject === "ریاضی") {
         content.innerHTML = `
-          <p>ماشین‌حساب ساده</p>
+          <h3>ابزارهای ریاضی</h3>
+          <p>محاسبه سریع یا جست‌وجوی موضوع و آموزش را انجام بده.</p>
           <div class="grid">
-            <div>
-              <label for="mathA">عدد اول</label>
-              <input id="mathA" type="number" placeholder="مثلاً 12">
+            <div class="field">
+              <label for="numA">عدد اول</label>
+              <input id="numA" type="number" placeholder="عدد اول">
             </div>
-            <div>
-              <label for="mathOperation">عملیات</label>
-              <select id="mathOperation">
+            <div class="field">
+              <label for="operation">عملیات</label>
+              <select id="operation">
                 <option value="+">جمع +</option>
                 <option value="-">تفریق −</option>
                 <option value="*">ضرب ×</option>
                 <option value="/">تقسیم ÷</option>
               </select>
             </div>
-            <div>
-              <label for="mathB">عدد دوم</label>
-              <input id="mathB" type="number" placeholder="مثلاً 4">
+            <div class="field">
+              <label for="numB">عدد دوم</label>
+              <input id="numB" type="number" placeholder="عدد دوم">
             </div>
           </div>
           <div class="button-row">
-            <button id="calculateBtn">محاسبه</button>
+            <button class="btn" id="calculate">محاسبه</button>
           </div>
-          <div id="mathResult" class="tool-result">نتیجه اینجا نمایش داده می‌شود.</div>
-        `;
-
-        document.getElementById("calculateBtn").addEventListener("click", () => {
-          const a = Number(document.getElementById("mathA").value);
-          const b = Number(document.getElementById("mathB").value);
-          const operation = document.getElementById("mathOperation").value;
-          let result;
-
-          if (operation === "+") result = a + b;
-          if (operation === "-") result = a - b;
-          if (operation === "*") result = a * b;
-          if (operation === "/") result = b === 0 ? "تقسیم بر صفر ممکن نیست." : a / b;
-
-          document.getElementById("mathResult").textContent = `نتیجه: ${result}`;
-        });
-        return;
-      }
-
-      if (selectedStudentSubject === "مطالعات اجتماعی") {
-        content.innerHTML = `
-          <p>برای مشاهده نقشه و مکان‌های جغرافیایی از نقشه استفاده کن.</p>
-          <a class="button-link" href="https://maps.google.com/" target="_blank" rel="noopener">
-            بازکردن نقشه گوگل
-          </a>
-        `;
-        return;
-      }
-
-      if (selectedStudentSubject === "هنر") {
-        content.innerHTML = `
-          <p>در این قسمت می‌توانی نقاشی ساده بکشی.</p>
-          <div class="button-row">
-            <button id="clearCanvasBtn" class="secondary">پاک‌کردن نقاشی</button>
-          </div>
-          <div class="canvas-wrap">
-            <canvas id="artCanvas" width="900" height="420"></canvas>
-          </div>
-        `;
-
-        setupCanvas();
-        return;
-      }
-
-      if (selectedStudentSubject === "ورزش") {
-        content.innerHTML = `
-          <p>یادداشت درس ورزش</p>
-          <label for="sportsNote">یادداشت شخصی</label>
-          <textarea id="sportsNote" placeholder="نکته‌ها یا فعالیت‌های درس ورزش را اینجا بنویس..."></textarea>
-          <p class="muted">این یادداشت فقط در همین صفحه نگه داشته می‌شود.</p>
-        `;
-        return;
-      }
-
-      if (selectedStudentSubject === "کار و فناوری") {
-        content.innerHTML = `
-          <p>جست‌وجوی موضوعات مرتبط با کار و فناوری</p>
-          <form id="workSearchForm">
-            <label for="workSearch">موضوع جست‌وجو</label>
-            <input id="workSearch" placeholder="مثلاً انرژی خورشیدی">
+          <div class="tool-result" id="calcResult">نتیجه محاسبه اینجا نمایش داده می‌شود.</div>
+          <div class="section-label">جست‌وجوی ریاضی</div>
+          <form id="mathSearchForm">
+            <div class="field">
+              <label for="mathSearch">موضوع یا سؤال ریاضی</label>
+              <input id="mathSearch" placeholder="مثلاً محیط مثلث یا کسرها">
+            </div>
             <div class="button-row">
-              <button type="submit">جست‌وجو</button>
+              <button class="btn secondary" type="submit">جست‌وجو در گوگل</button>
+              <a class="btn secondary" href="https://www.aparat.com/" target="_blank" rel="noopener">بازکردن آپارات</a>
             </div>
           </form>
         `;
 
-        document.getElementById("workSearchForm").addEventListener("submit", event => {
-          event.preventDefault();
-          const query = document.getElementById("workSearch").value.trim();
-          if (query) {
-            window.open(
-              "https://www.google.com/search?q=" + encodeURIComponent(query),
-              "_blank",
-              "noopener"
-            );
+        document.getElementById("calculate").addEventListener("click", () => {
+          const aText = document.getElementById("numA").value;
+          const bText = document.getElementById("numB").value;
+          if (aText === "" || bText === "") {
+            document.getElementById("calcResult").textContent = "هر دو عدد را وارد کن.";
+            return;
           }
+          const a = Number(aText), b = Number(bText);
+          const op = document.getElementById("operation").value;
+          let result = op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b :
+            (b === 0 ? "تقسیم بر صفر ممکن نیست." : a / b);
+          document.getElementById("calcResult").textContent = `نتیجه: ${result}`;
+        });
+
+        document.getElementById("mathSearchForm").addEventListener("submit", event => {
+          event.preventDefault();
+          searchGoogle(document.getElementById("mathSearch").value);
         });
         return;
       }
 
-      content.innerHTML = `
-        <p>ابزار جست‌وجوی مرتبط با درس ${escapeHTML(selectedStudentSubject)}</p>
-        <form id="subjectSearchForm">
-          <label for="subjectSearch">موضوع موردنظر</label>
-          <input id="subjectSearch" placeholder="موضوع را بنویس...">
+      if (selectedSubject === "مطالعات اجتماعی") {
+        content.innerHTML = `
+          <h3>نقشه و جغرافیا</h3>
+          <p>برای مشاهده مکان‌ها و نقشه‌های جغرافیایی، نقشه را باز کن.</p>
           <div class="button-row">
-            <button type="submit">جست‌وجو در گوگل</button>
+            <a class="btn" href="https://maps.google.com/" target="_blank" rel="noopener">بازکردن نقشه گوگل</a>
+            <a class="btn secondary" href="https://earth.google.com/" target="_blank" rel="noopener">Google Earth</a>
+          </div>
+          <div class="section-label">جست‌وجوی موضوع مطالعات</div>
+          <form id="socialSearchForm">
+            <div class="field">
+              <label for="socialSearch">موضوع موردنظر</label>
+              <input id="socialSearch" placeholder="مثلاً آب‌وهوای ایران">
+            </div>
+            <div class="button-row"><button class="btn secondary" type="submit">جست‌وجو</button></div>
+          </form>
+        `;
+        document.getElementById("socialSearchForm").addEventListener("submit", event => {
+          event.preventDefault();
+          searchGoogle(document.getElementById("socialSearch").value);
+        });
+        return;
+      }
+
+      if (selectedSubject === "هنر") {
+        content.innerHTML = `
+          <h3>دفتر نقاشی</h3>
+          <p>با انگشت روی صفحه نقاشی کن. می‌توانی رنگ قلم را هم تغییر بدهی.</p>
+          <div class="color-row">
+            <label for="paintColor">رنگ قلم</label>
+            <input id="paintColor" type="color" value="#4f46e5">
+            <button class="btn secondary small" id="clearCanvas">پاک‌کردن نقاشی</button>
+            <button class="btn secondary small" id="saveCanvas">ذخیره تصویر</button>
+          </div>
+          <div class="canvas-wrap" style="margin-top:12px">
+            <canvas id="artCanvas" width="1000" height="500"></canvas>
+          </div>
+          <div class="section-label">انتخاب عکس برای مشاهده</div>
+          <div class="field">
+            <label for="artImage">انتخاب تصویر از گوشی</label>
+            <input id="artImage" type="file" accept="image/*">
+          </div>
+          <img id="artPreview" alt="پیش‌نمایش تصویر انتخاب‌شده" class="hidden"
+               style="width:100%;max-height:360px;object-fit:contain;margin-top:12px;border-radius:12px">
+          <p class="muted">تصویر انتخابی فقط در همین صفحه نمایش داده می‌شود.</p>
+        `;
+        setupCanvas();
+        document.getElementById("artImage").addEventListener("change", event => {
+          const file = event.target.files[0];
+          if (!file) return;
+          const image = document.getElementById("artPreview");
+          image.src = URL.createObjectURL(file);
+          image.classList.remove("hidden");
+        });
+        return;
+      }
+
+      if (selectedSubject === "کار و فناوری") {
+        content.innerHTML = `
+          <h3>جست‌وجوی کار و فناوری</h3>
+          <p>موضوع یا مهارتی را وارد کن تا آموزش‌ها و مطالب مرتبط را پیدا کنی.</p>
+          <form id="technologyForm">
+            <div class="field">
+              <label for="technologyQuery">موضوع جست‌وجو</label>
+              <input id="technologyQuery" placeholder="مثلاً ساخت مدار ساده">
+            </div>
+            <div class="button-row">
+              <button class="btn" type="submit">جست‌وجوی وب</button>
+              <button class="btn secondary" type="button" id="technologyVideo">جست‌وجوی ویدئو</button>
+            </div>
+          </form>
+        `;
+        document.getElementById("technologyForm").addEventListener("submit", event => {
+          event.preventDefault();
+          searchGoogle(document.getElementById("technologyQuery").value);
+        });
+        document.getElementById("technologyVideo").addEventListener("click", () => {
+          const query = document.getElementById("technologyQuery").value.trim();
+          if (query) window.open(
+            "https://www.youtube.com/results?search_query=" + encodeURIComponent(query),
+            "_blank", "noopener"
+          );
+        });
+        return;
+      }
+
+      if (selectedSubject === "ورزش") {
+        content.innerHTML = `
+          <h3>بخش ورزش</h3>
+          <p>یادداشت درس ورزش یا فعالیت‌های کلاسی خودت را بنویس.</p>
+          <div class="field">
+            <label for="sportsNote">یادداشت ورزش</label>
+            <textarea id="sportsNote" placeholder="مثلاً موضوع درس، قوانین یک بازی یا نکته‌های کلاس..."></textarea>
+          </div>
+          <div class="button-row">
+            <button class="btn secondary" id="saveSportsNote">ذخیره یادداشت در همین مرورگر</button>
+          </div>
+          <div class="tool-result" id="sportsMessage">یادداشت هنوز ذخیره نشده است.</div>
+        `;
+        const noteKey = "class_sports_note";
+        document.getElementById("sportsNote").value = localStorage.getItem(noteKey) || "";
+        document.getElementById("saveSportsNote").addEventListener("click", () => {
+          localStorage.setItem(noteKey, document.getElementById("sportsNote").value);
+          document.getElementById("sportsMessage").textContent = "یادداشت در همین مرورگر ذخیره شد.";
+        });
+        return;
+      }
+
+      const queryHint = `جست‌وجوی درس ${selectedSubject}`;
+      content.innerHTML = `
+        <h3>${escapeHTML(queryHint)}</h3>
+        <p>موضوع درس یا عبارت موردنظرت را وارد کن.</p>
+        <form id="generalSearchForm">
+          <div class="field">
+            <label for="generalSearch">موضوع جست‌وجو</label>
+            <input id="generalSearch" placeholder="موضوع را بنویس...">
+          </div>
+          <div class="button-row">
+            <button class="btn" type="submit">جست‌وجوی وب</button>
+            <button class="btn secondary" type="button" id="generalVideo">جست‌وجوی ویدئو</button>
           </div>
         </form>
       `;
-
-      document.getElementById("subjectSearchForm").addEventListener("submit", event => {
+      document.getElementById("generalSearchForm").addEventListener("submit", event => {
         event.preventDefault();
-        const query = document.getElementById("subjectSearch").value.trim();
-        if (query) {
-          window.open(
-            "https://www.google.com/search?q=" + encodeURIComponent(query),
-            "_blank",
-            "noopener"
-          );
-        }
+        searchGoogle(document.getElementById("generalSearch").value);
       });
+      document.getElementById("generalVideo").addEventListener("click", () => {
+        const query = document.getElementById("generalSearch").value.trim();
+        if (query) window.open(
+          "https://www.youtube.com/results?search_query=" + encodeURIComponent(query),
+          "_blank", "noopener"
+        );
+      });
+    }
+
+    function searchGoogle(query) {
+      query = String(query || "").trim();
+      if (!query) {
+        alert("اول موضوع جست‌وجو را بنویس.");
+        return;
+      }
+      window.open("https://www.google.com/search?q=" + encodeURIComponent(query), "_blank", "noopener");
     }
 
     function setupCanvas() {
       const canvas = document.getElementById("artCanvas");
-      const context = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d");
       let drawing = false;
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = document.getElementById("paintColor").value;
 
-      context.lineWidth = 5;
-      context.lineCap = "round";
-      context.strokeStyle = "#2563eb";
+      document.getElementById("paintColor").addEventListener("input", event => {
+        ctx.strokeStyle = event.target.value;
+      });
 
-      function getPosition(event) {
+      function point(event) {
         const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        const scaleY = canvas.height / rect.height;
         return {
-          x: (event.clientX - rect.left) * scaleX,
-          y: (event.clientY - rect.top) * scaleY
+          x: (event.clientX - rect.left) * canvas.width / rect.width,
+          y: (event.clientY - rect.top) * canvas.height / rect.height
         };
       }
 
       canvas.addEventListener("pointerdown", event => {
         drawing = true;
         canvas.setPointerCapture(event.pointerId);
-        const point = getPosition(event);
-        context.beginPath();
-        context.moveTo(point.x, point.y);
+        const p = point(event);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
       });
 
       canvas.addEventListener("pointermove", event => {
         if (!drawing) return;
-        const point = getPosition(event);
-        context.lineTo(point.x, point.y);
-        context.stroke();
+        const p = point(event);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
       });
 
-      function stopDrawing() {
+      function stop() {
         drawing = false;
-        context.closePath();
+        ctx.closePath();
       }
 
-      canvas.addEventListener("pointerup", stopDrawing);
-      canvas.addEventListener("pointercancel", stopDrawing);
-      canvas.addEventListener("pointerleave", stopDrawing);
+      canvas.addEventListener("pointerup", stop);
+      canvas.addEventListener("pointercancel", stop);
 
-      document.getElementById("clearCanvasBtn").addEventListener("click", () => {
-        context.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById("clearCanvas").addEventListener("click", () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      });
+
+      document.getElementById("saveCanvas").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.download = "class-art.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
       });
     }
 
     function addStudent() {
-      const input = document.getElementById("newStudentName");
-      const name = input.value.trim();
+      const nameInput = document.getElementById("newStudentName");
+      const classInput = document.getElementById("newStudentClass");
+      const name = nameInput.value.trim();
+      const className = classInput.value.trim();
 
       if (!name) {
         alert("نام دانش‌آموز را وارد کن.");
         return;
       }
 
-      const exists = data.students.some(
-        student => student.name.toLowerCase() === name.toLowerCase()
-      );
-
-      if (exists) {
-        alert("این دانش‌آموز قبلاً اضافه شده است.");
+      if (data.students.some(student => student.name.toLowerCase() === name.toLowerCase())) {
+        alert("این دانش‌آموز در فهرست وجود دارد.");
         return;
       }
 
-      data.students.push({
-        id: makeId(),
-        name
-      });
-
+      data.students.push({ id: id(), name, className });
       saveData();
-      input.value = "";
-      renderStudentList();
+      nameInput.value = "";
+      classInput.value = "";
+      renderStudents();
       renderAttendance();
-      renderAttendanceReport();
+      renderReports();
     }
 
-    function removeStudent(id) {
-      const student = getStudentById(id);
-      if (!student) return;
+    document.getElementById("addStudentBtn").addEventListener("click", addStudent);
+    document.getElementById("newStudentName").addEventListener("keydown", event => {
+      if (event.key === "Enter") addStudent();
+    });
 
+    function removeStudent(studentId) {
+      const student = getStudent(studentId);
+      if (!student) return;
       if (!confirm(`دانش‌آموز «${student.name}» حذف شود؟`)) return;
 
-      data.students = data.students.filter(item => item.id !== id);
-
-      Object.keys(data.attendance).forEach(key => {
-        if (data.attendance[key] && data.attendance[key].statuses) {
-          delete data.attendance[key].statuses[id];
-        }
+      data.students = data.students.filter(item => item.id !== studentId);
+      Object.values(data.attendance).forEach(record => {
+        if (record.statuses) delete record.statuses[studentId];
       });
-
       saveData();
-      renderStudentList();
+      renderStudents();
       renderAttendance();
-      renderAttendanceReport();
+      renderReports();
     }
 
-    function renderStudentList() {
+    function renderStudents() {
       const container = document.getElementById("studentList");
       container.innerHTML = "";
 
-      if (data.students.length === 0) {
+      if (!data.students.length) {
         container.innerHTML = '<p class="muted">هنوز دانش‌آموزی اضافه نشده است.</p>';
         return;
       }
 
-      data.students.forEach(student => {
+      data.students.forEach((student, index) => {
         const row = document.createElement("div");
         row.className = "student-row";
-
-        const name = document.createElement("span");
-        name.textContent = student.name;
-
-        const removeButton = document.createElement("button");
-        removeButton.className = "danger";
-        removeButton.textContent = "حذف";
-        removeButton.addEventListener("click", () => removeStudent(student.id));
-
-        row.append(name, removeButton);
+        row.innerHTML = `
+          <div>
+            <div class="student-name">${index + 1}. ${escapeHTML(student.name)}</div>
+            <div class="student-meta">${escapeHTML(student.className || "دانش‌آموز کلاس")}</div>
+          </div>
+          <button class="btn red small" type="button">حذف</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => removeStudent(student.id));
         container.appendChild(row);
       });
     }
 
-    function getAttendanceKey() {
-      const date = document.getElementById("attendanceDate").value;
-      const subject = document.getElementById("attendanceSubject").value;
-      return `${date}__${subject}`;
+    function attendanceKey() {
+      return `${document.getElementById("attendanceDate").value}__${document.getElementById("attendanceSubject").value}`;
     }
 
-    function loadAttendanceStatuses() {
-      const key = getAttendanceKey();
-      const saved = data.attendance[key];
-      attendanceStatuses = saved && saved.statuses
-        ? { ...saved.statuses }
-        : {};
-
+    function loadStatuses() {
+      const record = data.attendance[attendanceKey()];
+      statuses = record && record.statuses ? { ...record.statuses } : {};
       data.students.forEach(student => {
-        if (!attendanceStatuses[student.id]) {
-          attendanceStatuses[student.id] = "unknown";
-        }
+        if (!statuses[student.id]) statuses[student.id] = "unknown";
       });
     }
 
-    function setAttendanceStatus(studentId, status) {
-      attendanceStatuses[studentId] = status;
+    function setStatus(studentId, status) {
+      statuses[studentId] = status;
       renderAttendance();
     }
 
     function renderAttendance() {
       const container = document.getElementById("attendanceList");
       if (!container) return;
-
-      loadAttendanceStatuses();
+      loadStatuses();
       container.innerHTML = "";
 
-      if (data.students.length === 0) {
-        container.innerHTML = '<p class="muted">ابتدا از بخش بالا دانش‌آموز اضافه کن.</p>';
+      if (!data.students.length) {
+        container.innerHTML = '<p class="muted">ابتدا دانش‌آموزان را به فهرست اضافه کن.</p>';
+        updateCounts();
         return;
       }
 
       data.students.forEach(student => {
         const row = document.createElement("div");
-        row.className = "student-row";
+        row.className = "attendance-row";
+        const status = statuses[student.id] || "unknown";
+        row.innerHTML = `
+          <div>
+            <div class="student-name">${escapeHTML(student.name)}</div>
+            <div class="student-meta">${escapeHTML(student.className || "")}</div>
+          </div>
+          <div class="status-buttons">
+            <button class="status-btn present ${status === "present" ? "active" : ""}" data-status="present">حاضر</button>
+            <button class="status-btn absent ${status === "absent" ? "active" : ""}" data-status="absent">غایب</button>
+            <button class="status-btn unknown ${status === "unknown" ? "active" : ""}" data-status="unknown">نامشخص</button>
+          </div>
+        `;
 
-        const name = document.createElement("span");
-        name.textContent = student.name;
-
-        const options = document.createElement("div");
-        options.className = "attendance-options";
-
-        const statuses = [
-          { value: "present", label: "حاضر", className: "selected-present" },
-          { value: "absent", label: "غایب", className: "selected-absent" },
-          { value: "unknown", label: "نامشخص", className: "selected-unknown" }
-        ];
-
-        statuses.forEach(item => {
-          const button = document.createElement("button");
-          button.className = "secondary";
-          button.textContent = item.label;
-
-          if (attendanceStatuses[student.id] === item.value) {
-            button.className = item.className;
-          }
-
-          button.addEventListener("click", () => {
-            setAttendanceStatus(student.id, item.value);
-          });
-
-          options.appendChild(button);
+        row.querySelectorAll("[data-status]").forEach(button => {
+          button.addEventListener("click", () => setStatus(student.id, button.dataset.status));
         });
-
-        row.append(name, options);
         container.appendChild(row);
       });
+
+      updateCounts();
     }
 
-    function markAll(status) {
-      data.students.forEach(student => {
-        attendanceStatuses[student.id] = status;
-      });
-      renderAttendance();
-    }
-
-    function saveAttendance() {
-      const key = getAttendanceKey();
-      if (!key || key.startsWith("__")) {
-        alert("تاریخ و درس را انتخاب کن.");
-        return;
-      }
-
-      data.attendance[key] = {
-        date: document.getElementById("attendanceDate").value,
-        subject: document.getElementById("attendanceSubject").value,
-        statuses: { ...attendanceStatuses },
-        savedAt: new Date().toISOString()
-      };
-
-      saveData();
-      showMessage("attendanceMessage", "حضور‌وغیاب ذخیره شد.");
-      renderAttendanceReport();
-    }
-
-    function getStatusLabel(status) {
-      if (status === "present") return "حاضر";
-      if (status === "absent") return "غایب";
-      return "نامشخص";
-    }
-
-    function getAttendanceCounts(record) {
-      const statuses = record.statuses || {};
-      let present = 0;
-      let absent = 0;
-      let unknown = 0;
-
+    function updateCounts() {
+      let present = 0, absent = 0, unknown = 0;
       data.students.forEach(student => {
         const status = statuses[student.id] || "unknown";
         if (status === "present") present++;
         else if (status === "absent") absent++;
         else unknown++;
       });
+      document.getElementById("presentCount").textContent = present;
+      document.getElementById("absentCount").textContent = absent;
+      document.getElementById("unknownCount").textContent = unknown;
+    }
 
+    function markAll(status) {
+      data.students.forEach(student => statuses[student.id] = status);
+      renderAttendance();
+    }
+
+    document.getElementById("allPresentBtn").addEventListener("click", () => markAll("present"));
+    document.getElementById("allUnknownBtn").addEventListener("click", () => markAll("unknown"));
+
+    function saveAttendance() {
+      const date = document.getElementById("attendanceDate").value;
+      const subject = document.getElementById("attendanceSubject").value;
+
+      if (!date || !subject) {
+        alert("تاریخ و درس را انتخاب کن.");
+        return;
+      }
+
+      data.attendance[attendanceKey()] = {
+        date,
+        subject,
+        statuses: { ...statuses },
+        savedAt: new Date().toISOString()
+      };
+
+      saveData();
+      setMessage("حضور‌وغیاب ذخیره شد.");
+      renderReports();
+    }
+
+    document.getElementById("saveAttendanceBtn").addEventListener("click", saveAttendance);
+
+    function countsFor(record) {
+      let present = 0, absent = 0, unknown = 0;
+      data.students.forEach(student => {
+        const status = (record.statuses || {})[student.id] || "unknown";
+        if (status === "present") present++;
+        else if (status === "absent") absent++;
+        else unknown++;
+      });
       return { present, absent, unknown };
     }
 
-    function renderAttendanceReport() {
-      const container = document.getElementById("attendanceReport");
+    function renderReports() {
+      const container = document.getElementById("attendanceReports");
       if (!container) return;
 
       const records = Object.values(data.attendance)
         .filter(record => record && record.date && record.subject)
         .sort((a, b) => b.date.localeCompare(a.date));
 
-      if (records.length === 0) {
+      container.innerHTML = "";
+      if (!records.length) {
         container.innerHTML = '<p class="muted">هنوز گزارشی ذخیره نشده است.</p>';
         return;
       }
 
-      container.innerHTML = "";
-
       records.forEach(record => {
-        const counts = getAttendanceCounts(record);
+        const count = countsFor(record);
         const card = document.createElement("div");
-        card.className = "tool-result";
+        card.className = "report-card";
         card.innerHTML = `
-          <strong>${escapeHTML(record.date)} — ${escapeHTML(record.subject)}</strong>
-          <div class="stat-grid">
-            <div class="stat"><strong>${counts.present}</strong>حاضر</div>
-            <div class="stat"><strong>${counts.absent}</strong>غایب</div>
-            <div class="stat"><strong>${counts.unknown}</strong>نامشخص</div>
-          </div>
+          <h4>${escapeHTML(record.subject)} — ${escapeHTML(record.date)}</h4>
+          <p>حاضر: ${count.present} | غایب: ${count.absent} | نامشخص: ${count.unknown}</p>
+          <button class="btn secondary small" type="button">بازکردن این گزارش</button>
         `;
+        card.querySelector("button").addEventListener("click", () => {
+          document.getElementById("attendanceDate").value = record.date;
+          document.getElementById("attendanceSubject").value = record.subject;
+          renderAttendance();
+          setMessage("گزارش انتخاب‌شده بارگذاری شد.", "var(--primary)");
+          document.getElementById("attendanceDate").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
         container.appendChild(card);
       });
     }
 
-    function downloadAttendanceTXT() {
+    function downloadTXT() {
       const date = document.getElementById("attendanceDate").value;
       const subject = document.getElementById("attendanceSubject").value;
-
-      if (!date || !subject) {
-        alert("ابتدا تاریخ و درس را انتخاب کن.");
-        return;
-      }
-
-      const key = `${date}__${subject}`;
-      const record = data.attendance[key];
+      const record = data.attendance[attendanceKey()];
 
       if (!record) {
-        alert("برای این تاریخ و درس هنوز حضور‌وغیاب ذخیره نشده است.");
+        alert("ابتدا حضور‌وغیاب این تاریخ و درس را ذخیره کن.");
         return;
       }
 
-      const statuses = record.statuses || {};
-      const presentNames = [];
-      const absentNames = [];
-      const unknownNames = [];
-
+      const present = [], absent = [], unknown = [];
       data.students.forEach(student => {
-        const status = statuses[student.id] || "unknown";
-
-        if (status === "present") presentNames.push(student.name);
-        else if (status === "absent") absentNames.push(student.name);
-        else unknownNames.push(student.name);
+        const status = (record.statuses || {})[student.id] || "unknown";
+        if (status === "present") present.push(student.name);
+        else if (status === "absent") absent.push(student.name);
+        else unknown.push(student.name);
       });
 
       const report = [
         "گزارش حضور‌وغیاب کلاس",
-        "------------------------",
+        "======================",
         `تاریخ: ${date}`,
         `درس: ${subject}`,
         "",
-        `تعداد حاضر: ${presentNames.length}`,
-        presentNames.length ? presentNames.join("، ") : "—",
+        `حاضر (${present.length} نفر):`,
+        present.length ? present.join("، ") : "—",
         "",
-        `تعداد غایب: ${absentNames.length}`,
-        absentNames.length ? absentNames.join("، ") : "—",
+        `غایب (${absent.length} نفر):`,
+        absent.length ? absent.join("، ") : "—",
         "",
-        `تعداد نامشخص: ${unknownNames.length}`,
-        unknownNames.length ? unknownNames.join("، ") : "—"
+        `نامشخص (${unknown.length} نفر):`,
+        unknown.length ? unknown.join("، ") : "—"
       ].join("\n");
 
-      const blob = new Blob(["\uFEFF" + report], {
-        type: "text/plain;charset=utf-8"
-      });
-
+      const blob = new Blob(["\uFEFF" + report], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -987,52 +1261,30 @@
       URL.revokeObjectURL(url);
     }
 
-    function resetLocalData() {
-      const accepted = confirm(
-        "تمام دانش‌آموزان و گزارش‌های ذخیره‌شده در این مرورگر پاک شوند؟"
-      );
+    document.getElementById("downloadTxtBtn").addEventListener("click", downloadTXT);
 
-      if (!accepted) return;
-
-      localStorage.removeItem(STORAGE_KEY);
-      data = {
-        students: [],
-        attendance: {}
-      };
-
-      document.getElementById("studentPanel").classList.add("hidden");
-      document.getElementById("representativePanel").classList.add("hidden");
-      renderStudentList();
+    document.getElementById("attendanceDate").addEventListener("change", () => {
       renderAttendance();
-      renderAttendanceReport();
-      alert("اطلاعات این دستگاه پاک شد.");
-    }
+      setMessage("");
+    });
+
+    document.getElementById("attendanceSubject").addEventListener("change", () => {
+      renderAttendance();
+      setMessage("");
+    });
 
     function initialize() {
-      document.getElementById("attendanceDate").value = todayString();
+      document.getElementById("attendanceDate").value = today();
 
       const subjectSelect = document.getElementById("attendanceSubject");
       subjects.forEach(subject => {
         const option = document.createElement("option");
-        option.value = subject;
-        option.textContent = subject;
+        option.value = subject.name;
+        option.textContent = subject.name;
         subjectSelect.appendChild(option);
       });
 
-      document.getElementById("enterBtn").addEventListener("click", enterSite);
-      document.getElementById("addStudentBtn").addEventListener("click", addStudent);
-      document.getElementById("saveAttendanceBtn").addEventListener("click", saveAttendance);
-      document.getElementById("downloadAttendanceBtn").addEventListener("click", downloadAttendanceTXT);
-      document.getElementById("markAllPresentBtn").addEventListener("click", () => markAll("present"));
-      document.getElementById("markAllUnknownBtn").addEventListener("click", () => markAll("unknown"));
-      document.getElementById("resetLocalBtn").addEventListener("click", resetLocalData);
-
-      document.getElementById("attendanceDate").addEventListener("change", renderAttendance);
-      document.getElementById("attendanceSubject").addEventListener("change", renderAttendance);
-
-      document.getElementById("newStudentName").addEventListener("keydown", event => {
-        if (event.key === "Enter") addStudent();
-      });
+      renderAttendance();
     }
 
     initialize();
