@@ -1,338 +1,1041 @@
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
-:root{
-  --primary:#3157d5;
-  --primary-dark:#203eaa;
-  --background:#f5f7fc;
-  --surface:#ffffff;
-  --text:#1b2540;
-  --muted:#77829b;
-  --border:#e8ecf4;
-  --radius:18px;
-}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سایت کلاس ما</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --border: #dce3ee;
+      --green: #15803d;
+      --red: #b91c1c;
+    }
 
-*{box-sizing:border-box}
+    * {
+      box-sizing: border-box;
+    }
 
-body{
-  margin:0;
-  font-family:'Vazirmatn',Tahoma,sans-serif;
-  background:var(--background);
-  color:var(--text);
-  line-height:1.8;
-}
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
 
-header{
-  background:linear-gradient(125deg,#203eaa,#4775f5);
-  color:white;
-  padding:30px 20px;
-  text-align:right;
-  position:relative;
-  overflow:hidden;
-}
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: white;
+      padding: 24px 16px;
+      text-align: center;
+    }
 
-header:after{
-  content:"";
-  position:absolute;
-  width:220px;
-  height:220px;
-  border-radius:50%;
-  background:#ffffff12;
-  left:-50px;
-  top:-90px;
-}
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+    }
 
-header h1{
-  margin:0 0 5px;
-  font-size:28px;
-  font-weight:800;
-}
+    header p {
+      margin: 0;
+      opacity: .9;
+    }
 
-header p{
-  margin:0;
-  color:#e0e8ff;
-  font-size:14px;
-}
+    main {
+      width: min(100% - 24px, 1000px);
+      margin: 22px auto 40px;
+    }
 
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:24px 18px;
-}
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px #0f172a08;
+    }
 
-.card{
-  background:var(--surface);
-  padding:24px;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  margin-bottom:20px;
-  box-shadow:0 8px 30px #233a7210;
-}
+    h2, h3 {
+      margin-top: 0;
+    }
 
-h2{
-  font-size:21px;
-  font-weight:800;
-  margin:0 0 15px;
-}
+    h2 {
+      font-size: 20px;
+    }
 
-h3{
-  font-size:17px;
-  font-weight:700;
-}
+    h3 {
+      font-size: 17px;
+    }
 
-button{
-  font-family:inherit;
-  font-size:14px;
-  font-weight:600;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:12px 18px;
-  background:#f0f3ff;
-  color:var(--primary);
-  transition:all .2s ease;
-}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
 
-button:hover{
-  transform:translateY(-2px);
-  box-shadow:0 5px 15px #3157d51a;
-}
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
 
-button.primary{
-  background:var(--primary);
-  color:white;
-  border-color:var(--primary);
-}
+    input, select, textarea, button {
+      font: inherit;
+    }
 
-button.primary:hover{
-  background:var(--primary-dark);
-}
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--text);
+    }
 
-button.danger{
-  background:#fff0f0;
-  color:#c03939;
-}
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
 
-input,textarea,select{
-  width:100%;
-  padding:13px 15px;
-  border:1px solid #dfe5f0;
-  border-radius:12px;
-  font-family:inherit;
-  font-size:14px;
-  background:#fff;
-  color:var(--text);
-  outline:none;
-  transition:border .2s,box-shadow .2s;
-}
+    button, .button-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 15px;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .15s;
+    }
 
-input:focus,textarea:focus,select:focus{
-  border-color:var(--primary);
-  box-shadow:0 0 0 3px #3157d51a;
-}
+    button:hover, .button-link:hover {
+      background: var(--primary-dark);
+    }
 
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-}
+    button.secondary {
+      background: #e8eef8;
+      color: #1e293b;
+    }
 
-.subject{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:23px 10px;
-  color:var(--text);
-  text-align:center;
-  font-size:14px;
-  box-shadow:0 3px 12px #203eaa08;
-}
+    button.danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
 
-.subject span{
-  display:block;
-  font-size:30px;
-  margin-bottom:10px;
-}
+    button.success {
+      background: #dcfce7;
+      color: #166534;
+    }
 
-.subject:hover{
-  background:#f3f6ff;
-  border-color:#c8d4ff;
-  color:var(--primary);
-}
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
 
-.row{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
+    .hidden {
+      display: none !important;
+    }
 
-.row>*{
-  flex:1;
-}
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
 
-.menu{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
 
-.menu button{
-  flex:1;
-  min-width:110px;
-}
+    .subject-button {
+      min-height: 62px;
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
 
-.muted{
-  color:var(--muted);
-  font-size:13px;
-}
+    .subject-button.active {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
 
-.result{
-  background:#f6f8ff;
-  border:1px solid #e6ebff;
-  border-radius:15px;
-  padding:18px;
-  margin:15px 0;
-}
+    .student-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 8px 0;
+      background: #fff;
+    }
 
-.student-row{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-}
+    .student-row span {
+      overflow-wrap: anywhere;
+    }
 
-.student-row input{
-  width:auto;
-}
+    .attendance-options {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
-.student-row select{
-  width:auto;
-  min-width:100px;
-}
+    .attendance-options button {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
 
-#calcDisplay{
-  background:#17223c;
-  color:white;
-  text-align:left;
-  font-size:30px;
-  padding:22px;
-  border-radius:15px;
-  direction:ltr;
-  overflow:auto;
-}
+    .attendance-options .selected-present {
+      background: #16a34a;
+      color: white;
+    }
 
-.calc-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin-top:12px;
-}
+    .attendance-options .selected-absent {
+      background: #dc2626;
+      color: white;
+    }
 
-.calc-grid button{
-  font-size:19px;
-  padding:17px 5px;
-  background:#f2f5fc;
-}
+    .attendance-options .selected-unknown {
+      background: #475569;
+      color: white;
+    }
 
-.calc-grid button:nth-child(4n){
-  background:#e8edff;
-  color:var(--primary);
-}
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
 
-#drawArea{
-  position:relative;
-  width:100%;
-  max-width:650px;
-  margin:auto;
-  overflow:hidden;
-  background:#eee;
-  touch-action:none;
-  border-radius:12px;
-}
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
 
-#referenceImage{
-  width:100%;
-  display:block;
-}
+    .stat strong {
+      display: block;
+      font-size: 24px;
+    }
 
-#drawCanvas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  touch-action:none;
-}
+    .tool-result {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
 
-video{
-  width:100%;
-  max-width:500px;
-  border-radius:15px;
-}
+    .canvas-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
 
-a{
-  color:var(--primary);
-  text-decoration:none;
-  font-weight:600;
-}
+    canvas {
+      display: block;
+      width: 100%;
+      height: 300px;
+      touch-action: none;
+      cursor: crosshair;
+    }
 
-a:hover{
-  text-decoration:underline;
-}
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 15px;
+      font-size: 13px;
+    }
 
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-  border-top:1px solid var(--border);
-  background:white;
-}
+    @media (max-width: 520px) {
+      header h1 {
+        font-size: 21px;
+      }
 
-.hidden{
-  display:none!important;
-}
+      .card {
+        padding: 14px;
+      }
 
-@media(max-width:750px){
-  .grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:11px;
-  }
-
-  main{
-    padding:15px 12px;
-  }
-
-  .card{
-    padding:18px;
-    border-radius:15px;
-  }
-
-  header{
-    padding:25px 18px;
-  }
-
-  header h1{
-    font-size:24px;
-  }
-
-  .subject{
-    padding:18px 8px;
-  }
-
-  .row>*{
-    flex:1 1 100%;
-  }
-}
-
-@media(max-width:380px){
-  .grid{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .subject{
-    font-size:12px;
-  }
-}
+      .student-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
   </style>
+</head>
+<body>
+  <header>
+    <h1>سایت کلاس ما</h1>
+    <p>اطلاع‌رسانی و حضور‌وغیاب کلاس</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>ورود به سایت</h2>
+      <div class="grid">
+        <div>
+          <label for="roleSelect">نقش شما</label>
+          <select id="roleSelect">
+            <option value="student">دانش‌آموز</option>
+            <option value="representative">نماینده کلاس</option>
+          </select>
+        </div>
+        <div>
+          <label for="currentName">نام شما</label>
+          <input id="currentName" placeholder="نام و نام خانوادگی">
+        </div>
+      </div>
+      <div class="button-row">
+        <button id="enterBtn">ورود</button>
+        <button id="resetLocalBtn" class="secondary">پاک‌کردن اطلاعات این دستگاه</button>
+      </div>
+      <p class="muted">
+        اطلاعات این نسخه در مرورگر همین دستگاه ذخیره می‌شود و به‌صورت خودکار بین گوشی‌های مختلف همگام نمی‌شود.
+      </p>
+    </section>
+
+    <section id="studentPanel" class="hidden">
+      <div class="card">
+        <h2>بخش دانش‌آموز</h2>
+        <p id="studentWelcome"></p>
+        <h3>درس‌ها</h3>
+        <div id="studentSubjectButtons" class="subject-grid"></div>
+      </div>
+
+      <div id="subjectTools" class="card">
+        <h2 id="subjectTitle">ابزار درس</h2>
+        <div id="subjectToolContent"></div>
+      </div>
+    </section>
+
+    <section id="representativePanel" class="hidden">
+      <div class="card">
+        <h2>پنل نماینده کلاس</h2>
+        <p id="representativeWelcome"></p>
+
+        <h3>افزودن دانش‌آموز</h3>
+        <div class="grid">
+          <div>
+            <label for="newStudentName">نام دانش‌آموز</label>
+            <input id="newStudentName" placeholder="نام و نام خانوادگی">
+          </div>
+          <div style="align-self:end">
+            <button id="addStudentBtn">افزودن</button>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px">فهرست دانش‌آموزان</h3>
+        <div id="studentList"></div>
+      </div>
+
+      <div class="card">
+        <h2>ثبت حضور‌وغیاب</h2>
+        <div class="grid">
+          <div>
+            <label for="attendanceDate">تاریخ</label>
+            <input id="attendanceDate" type="date">
+          </div>
+          <div>
+            <label for="attendanceSubject">درس</label>
+            <select id="attendanceSubject"></select>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="markAllPresentBtn" class="success">همه حاضر</button>
+          <button id="markAllUnknownBtn" class="secondary">پاک‌کردن وضعیت‌ها</button>
+        </div>
+
+        <div id="attendanceList" style="margin-top:12px"></div>
+
+        <div class="button-row">
+          <button id="saveAttendanceBtn">ذخیره حضور‌وغیاب</button>
+          <button id="downloadAttendanceBtn" class="secondary">دانلود گزارش TXT</button>
+        </div>
+        <p id="attendanceMessage" class="muted"></p>
+      </div>
+
+      <div class="card">
+        <h2>گزارش حضور‌وغیاب</h2>
+        <div id="attendanceReport"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>سایت کلاس ما</footer>
+
+  <script>
+    const STORAGE_KEY = "schoolSiteData_v2";
+
+    const subjects = [
+      "ریاضی",
+      "علوم",
+      "مطالعات اجتماعی",
+      "هدیه‌های آسمان",
+      "عربی",
+      "قرآن",
+      "زبان انگلیسی",
+      "تفکر و پژوهش",
+      "فارسی",
+      "نگارش",
+      "کار و فناوری",
+      "هنر",
+      "ورزش"
+    ];
+
+    const defaultData = {
+      students: [],
+      attendance: {}
+    };
+
+    let data = loadData();
+    let currentUser = "";
+    let selectedStudentSubject = "ریاضی";
+    let attendanceStatuses = {};
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return structuredClone(defaultData);
+
+        const parsed = JSON.parse(saved);
+        return {
+          students: Array.isArray(parsed.students) ? parsed.students : [],
+          attendance: parsed.attendance && typeof parsed.attendance === "object"
+            ? parsed.attendance
+            : {}
+        };
+      } catch {
+        return {
+          students: [],
+          attendance: {}
+        };
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function makeId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+
+    function todayString() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getStudentById(id) {
+      return data.students.find(student => student.id === id);
+    }
+
+    function showMessage(elementId, message) {
+      document.getElementById(elementId).textContent = message;
+    }
+
+    function enterSite() {
+      const role = document.getElementById("roleSelect").value;
+      const name = document.getElementById("currentName").value.trim();
+
+      if (!name) {
+        alert("لطفاً نام خود را وارد کن.");
+        return;
+      }
+
+      currentUser = name;
+
+      document.getElementById("studentPanel").classList.add("hidden");
+      document.getElementById("representativePanel").classList.add("hidden");
+
+      if (role === "representative") {
+        document.getElementById("representativePanel").classList.remove("hidden");
+        document.getElementById("representativeWelcome").textContent =
+          `خوش آمدی ${currentUser}.`;
+        renderStudentList();
+        renderAttendance();
+        renderAttendanceReport();
+      } else {
+        document.getElementById("studentPanel").classList.remove("hidden");
+        document.getElementById("studentWelcome").textContent =
+          `خوش آمدی ${currentUser}.`;
+        renderStudentSubjectButtons();
+        renderSubjectTool();
+      }
+    }
+
+    function renderStudentSubjectButtons() {
+      const container = document.getElementById("studentSubjectButtons");
+      container.innerHTML = "";
+
+      subjects.forEach(subject => {
+        const button = document.createElement("button");
+        button.className = "subject-button" +
+          (subject === selectedStudentSubject ? " active" : "");
+        button.textContent = subject;
+        button.addEventListener("click", () => {
+          selectedStudentSubject = subject;
+          renderStudentSubjectButtons();
+          renderSubjectTool();
+        });
+        container.appendChild(button);
+      });
+    }
+
+    function renderSubjectTool() {
+      const title = document.getElementById("subjectTitle");
+      const content = document.getElementById("subjectToolContent");
+      title.textContent = selectedStudentSubject;
+      content.innerHTML = "";
+
+      if (selectedStudentSubject === "ریاضی") {
+        content.innerHTML = `
+          <p>ماشین‌حساب ساده</p>
+          <div class="grid">
+            <div>
+              <label for="mathA">عدد اول</label>
+              <input id="mathA" type="number" placeholder="مثلاً 12">
+            </div>
+            <div>
+              <label for="mathOperation">عملیات</label>
+              <select id="mathOperation">
+                <option value="+">جمع +</option>
+                <option value="-">تفریق −</option>
+                <option value="*">ضرب ×</option>
+                <option value="/">تقسیم ÷</option>
+              </select>
+            </div>
+            <div>
+              <label for="mathB">عدد دوم</label>
+              <input id="mathB" type="number" placeholder="مثلاً 4">
+            </div>
+          </div>
+          <div class="button-row">
+            <button id="calculateBtn">محاسبه</button>
+          </div>
+          <div id="mathResult" class="tool-result">نتیجه اینجا نمایش داده می‌شود.</div>
+        `;
+
+        document.getElementById("calculateBtn").addEventListener("click", () => {
+          const a = Number(document.getElementById("mathA").value);
+          const b = Number(document.getElementById("mathB").value);
+          const operation = document.getElementById("mathOperation").value;
+          let result;
+
+          if (operation === "+") result = a + b;
+          if (operation === "-") result = a - b;
+          if (operation === "*") result = a * b;
+          if (operation === "/") result = b === 0 ? "تقسیم بر صفر ممکن نیست." : a / b;
+
+          document.getElementById("mathResult").textContent = `نتیجه: ${result}`;
+        });
+        return;
+      }
+
+      if (selectedStudentSubject === "مطالعات اجتماعی") {
+        content.innerHTML = `
+          <p>برای مشاهده نقشه و مکان‌های جغرافیایی از نقشه استفاده کن.</p>
+          <a class="button-link" href="https://maps.google.com/" target="_blank" rel="noopener">
+            بازکردن نقشه گوگل
+          </a>
+        `;
+        return;
+      }
+
+      if (selectedStudentSubject === "هنر") {
+        content.innerHTML = `
+          <p>در این قسمت می‌توانی نقاشی ساده بکشی.</p>
+          <div class="button-row">
+            <button id="clearCanvasBtn" class="secondary">پاک‌کردن نقاشی</button>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="artCanvas" width="900" height="420"></canvas>
+          </div>
+        `;
+
+        setupCanvas();
+        return;
+      }
+
+      if (selectedStudentSubject === "ورزش") {
+        content.innerHTML = `
+          <p>یادداشت درس ورزش</p>
+          <label for="sportsNote">یادداشت شخصی</label>
+          <textarea id="sportsNote" placeholder="نکته‌ها یا فعالیت‌های درس ورزش را اینجا بنویس..."></textarea>
+          <p class="muted">این یادداشت فقط در همین صفحه نگه داشته می‌شود.</p>
+        `;
+        return;
+      }
+
+      if (selectedStudentSubject === "کار و فناوری") {
+        content.innerHTML = `
+          <p>جست‌وجوی موضوعات مرتبط با کار و فناوری</p>
+          <form id="workSearchForm">
+            <label for="workSearch">موضوع جست‌وجو</label>
+            <input id="workSearch" placeholder="مثلاً انرژی خورشیدی">
+            <div class="button-row">
+              <button type="submit">جست‌وجو</button>
+            </div>
+          </form>
+        `;
+
+        document.getElementById("workSearchForm").addEventListener("submit", event => {
+          event.preventDefault();
+          const query = document.getElementById("workSearch").value.trim();
+          if (query) {
+            window.open(
+              "https://www.google.com/search?q=" + encodeURIComponent(query),
+              "_blank",
+              "noopener"
+            );
+          }
+        });
+        return;
+      }
+
+      content.innerHTML = `
+        <p>ابزار جست‌وجوی مرتبط با درس ${escapeHTML(selectedStudentSubject)}</p>
+        <form id="subjectSearchForm">
+          <label for="subjectSearch">موضوع موردنظر</label>
+          <input id="subjectSearch" placeholder="موضوع را بنویس...">
+          <div class="button-row">
+            <button type="submit">جست‌وجو در گوگل</button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById("subjectSearchForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const query = document.getElementById("subjectSearch").value.trim();
+        if (query) {
+          window.open(
+            "https://www.google.com/search?q=" + encodeURIComponent(query),
+            "_blank",
+            "noopener"
+          );
+        }
+      });
+    }
+
+    function setupCanvas() {
+      const canvas = document.getElementById("artCanvas");
+      const context = canvas.getContext("2d");
+      let drawing = false;
+
+      context.lineWidth = 5;
+      context.lineCap = "round";
+      context.strokeStyle = "#2563eb";
+
+      function getPosition(event) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (event.clientX - rect.left) * scaleX,
+          y: (event.clientY - rect.top) * scaleY
+        };
+      }
+
+      canvas.addEventListener("pointerdown", event => {
+        drawing = true;
+        canvas.setPointerCapture(event.pointerId);
+        const point = getPosition(event);
+        context.beginPath();
+        context.moveTo(point.x, point.y);
+      });
+
+      canvas.addEventListener("pointermove", event => {
+        if (!drawing) return;
+        const point = getPosition(event);
+        context.lineTo(point.x, point.y);
+        context.stroke();
+      });
+
+      function stopDrawing() {
+        drawing = false;
+        context.closePath();
+      }
+
+      canvas.addEventListener("pointerup", stopDrawing);
+      canvas.addEventListener("pointercancel", stopDrawing);
+      canvas.addEventListener("pointerleave", stopDrawing);
+
+      document.getElementById("clearCanvasBtn").addEventListener("click", () => {
+        context.clearRect(0, 0, canvas.width, canvas.height);
+      });
+    }
+
+    function addStudent() {
+      const input = document.getElementById("newStudentName");
+      const name = input.value.trim();
+
+      if (!name) {
+        alert("نام دانش‌آموز را وارد کن.");
+        return;
+      }
+
+      const exists = data.students.some(
+        student => student.name.toLowerCase() === name.toLowerCase()
+      );
+
+      if (exists) {
+        alert("این دانش‌آموز قبلاً اضافه شده است.");
+        return;
+      }
+
+      data.students.push({
+        id: makeId(),
+        name
+      });
+
+      saveData();
+      input.value = "";
+      renderStudentList();
+      renderAttendance();
+      renderAttendanceReport();
+    }
+
+    function removeStudent(id) {
+      const student = getStudentById(id);
+      if (!student) return;
+
+      if (!confirm(`دانش‌آموز «${student.name}» حذف شود؟`)) return;
+
+      data.students = data.students.filter(item => item.id !== id);
+
+      Object.keys(data.attendance).forEach(key => {
+        if (data.attendance[key] && data.attendance[key].statuses) {
+          delete data.attendance[key].statuses[id];
+        }
+      });
+
+      saveData();
+      renderStudentList();
+      renderAttendance();
+      renderAttendanceReport();
+    }
+
+    function renderStudentList() {
+      const container = document.getElementById("studentList");
+      container.innerHTML = "";
+
+      if (data.students.length === 0) {
+        container.innerHTML = '<p class="muted">هنوز دانش‌آموزی اضافه نشده است.</p>';
+        return;
+      }
+
+      data.students.forEach(student => {
+        const row = document.createElement("div");
+        row.className = "student-row";
+
+        const name = document.createElement("span");
+        name.textContent = student.name;
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "danger";
+        removeButton.textContent = "حذف";
+        removeButton.addEventListener("click", () => removeStudent(student.id));
+
+        row.append(name, removeButton);
+        container.appendChild(row);
+      });
+    }
+
+    function getAttendanceKey() {
+      const date = document.getElementById("attendanceDate").value;
+      const subject = document.getElementById("attendanceSubject").value;
+      return `${date}__${subject}`;
+    }
+
+    function loadAttendanceStatuses() {
+      const key = getAttendanceKey();
+      const saved = data.attendance[key];
+      attendanceStatuses = saved && saved.statuses
+        ? { ...saved.statuses }
+        : {};
+
+      data.students.forEach(student => {
+        if (!attendanceStatuses[student.id]) {
+          attendanceStatuses[student.id] = "unknown";
+        }
+      });
+    }
+
+    function setAttendanceStatus(studentId, status) {
+      attendanceStatuses[studentId] = status;
+      renderAttendance();
+    }
+
+    function renderAttendance() {
+      const container = document.getElementById("attendanceList");
+      if (!container) return;
+
+      loadAttendanceStatuses();
+      container.innerHTML = "";
+
+      if (data.students.length === 0) {
+        container.innerHTML = '<p class="muted">ابتدا از بخش بالا دانش‌آموز اضافه کن.</p>';
+        return;
+      }
+
+      data.students.forEach(student => {
+        const row = document.createElement("div");
+        row.className = "student-row";
+
+        const name = document.createElement("span");
+        name.textContent = student.name;
+
+        const options = document.createElement("div");
+        options.className = "attendance-options";
+
+        const statuses = [
+          { value: "present", label: "حاضر", className: "selected-present" },
+          { value: "absent", label: "غایب", className: "selected-absent" },
+          { value: "unknown", label: "نامشخص", className: "selected-unknown" }
+        ];
+
+        statuses.forEach(item => {
+          const button = document.createElement("button");
+          button.className = "secondary";
+          button.textContent = item.label;
+
+          if (attendanceStatuses[student.id] === item.value) {
+            button.className = item.className;
+          }
+
+          button.addEventListener("click", () => {
+            setAttendanceStatus(student.id, item.value);
+          });
+
+          options.appendChild(button);
+        });
+
+        row.append(name, options);
+        container.appendChild(row);
+      });
+    }
+
+    function markAll(status) {
+      data.students.forEach(student => {
+        attendanceStatuses[student.id] = status;
+      });
+      renderAttendance();
+    }
+
+    function saveAttendance() {
+      const key = getAttendanceKey();
+      if (!key || key.startsWith("__")) {
+        alert("تاریخ و درس را انتخاب کن.");
+        return;
+      }
+
+      data.attendance[key] = {
+        date: document.getElementById("attendanceDate").value,
+        subject: document.getElementById("attendanceSubject").value,
+        statuses: { ...attendanceStatuses },
+        savedAt: new Date().toISOString()
+      };
+
+      saveData();
+      showMessage("attendanceMessage", "حضور‌وغیاب ذخیره شد.");
+      renderAttendanceReport();
+    }
+
+    function getStatusLabel(status) {
+      if (status === "present") return "حاضر";
+      if (status === "absent") return "غایب";
+      return "نامشخص";
+    }
+
+    function getAttendanceCounts(record) {
+      const statuses = record.statuses || {};
+      let present = 0;
+      let absent = 0;
+      let unknown = 0;
+
+      data.students.forEach(student => {
+        const status = statuses[student.id] || "unknown";
+        if (status === "present") present++;
+        else if (status === "absent") absent++;
+        else unknown++;
+      });
+
+      return { present, absent, unknown };
+    }
+
+    function renderAttendanceReport() {
+      const container = document.getElementById("attendanceReport");
+      if (!container) return;
+
+      const records = Object.values(data.attendance)
+        .filter(record => record && record.date && record.subject)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      if (records.length === 0) {
+        container.innerHTML = '<p class="muted">هنوز گزارشی ذخیره نشده است.</p>';
+        return;
+      }
+
+      container.innerHTML = "";
+
+      records.forEach(record => {
+        const counts = getAttendanceCounts(record);
+        const card = document.createElement("div");
+        card.className = "tool-result";
+        card.innerHTML = `
+          <strong>${escapeHTML(record.date)} — ${escapeHTML(record.subject)}</strong>
+          <div class="stat-grid">
+            <div class="stat"><strong>${counts.present}</strong>حاضر</div>
+            <div class="stat"><strong>${counts.absent}</strong>غایب</div>
+            <div class="stat"><strong>${counts.unknown}</strong>نامشخص</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function downloadAttendanceTXT() {
+      const date = document.getElementById("attendanceDate").value;
+      const subject = document.getElementById("attendanceSubject").value;
+
+      if (!date || !subject) {
+        alert("ابتدا تاریخ و درس را انتخاب کن.");
+        return;
+      }
+
+      const key = `${date}__${subject}`;
+      const record = data.attendance[key];
+
+      if (!record) {
+        alert("برای این تاریخ و درس هنوز حضور‌وغیاب ذخیره نشده است.");
+        return;
+      }
+
+      const statuses = record.statuses || {};
+      const presentNames = [];
+      const absentNames = [];
+      const unknownNames = [];
+
+      data.students.forEach(student => {
+        const status = statuses[student.id] || "unknown";
+
+        if (status === "present") presentNames.push(student.name);
+        else if (status === "absent") absentNames.push(student.name);
+        else unknownNames.push(student.name);
+      });
+
+      const report = [
+        "گزارش حضور‌وغیاب کلاس",
+        "------------------------",
+        `تاریخ: ${date}`,
+        `درس: ${subject}`,
+        "",
+        `تعداد حاضر: ${presentNames.length}`,
+        presentNames.length ? presentNames.join("، ") : "—",
+        "",
+        `تعداد غایب: ${absentNames.length}`,
+        absentNames.length ? absentNames.join("، ") : "—",
+        "",
+        `تعداد نامشخص: ${unknownNames.length}`,
+        unknownNames.length ? unknownNames.join("، ") : "—"
+      ].join("\n");
+
+      const blob = new Blob(["\uFEFF" + report], {
+        type: "text/plain;charset=utf-8"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `گزارش-حضور-غیاب-${date}-${subject}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetLocalData() {
+      const accepted = confirm(
+        "تمام دانش‌آموزان و گزارش‌های ذخیره‌شده در این مرورگر پاک شوند؟"
+      );
+
+      if (!accepted) return;
+
+      localStorage.removeItem(STORAGE_KEY);
+      data = {
+        students: [],
+        attendance: {}
+      };
+
+      document.getElementById("studentPanel").classList.add("hidden");
+      document.getElementById("representativePanel").classList.add("hidden");
+      renderStudentList();
+      renderAttendance();
+      renderAttendanceReport();
+      alert("اطلاعات این دستگاه پاک شد.");
+    }
+
+    function initialize() {
+      document.getElementById("attendanceDate").value = todayString();
+
+      const subjectSelect = document.getElementById("attendanceSubject");
+      subjects.forEach(subject => {
+        const option = document.createElement("option");
+        option.value = subject;
+        option.textContent = subject;
+        subjectSelect.appendChild(option);
+      });
+
+      document.getElementById("enterBtn").addEventListener("click", enterSite);
+      document.getElementById("addStudentBtn").addEventListener("click", addStudent);
+      document.getElementById("saveAttendanceBtn").addEventListener("click", saveAttendance);
+      document.getElementById("downloadAttendanceBtn").addEventListener("click", downloadAttendanceTXT);
+      document.getElementById("markAllPresentBtn").addEventListener("click", () => markAll("present"));
+      document.getElementById("markAllUnknownBtn").addEventListener("click", () => markAll("unknown"));
+      document.getElementById("resetLocalBtn").addEventListener("click", resetLocalData);
+
+      document.getElementById("attendanceDate").addEventListener("change", renderAttendance);
+      document.getElementById("attendanceSubject").addEventListener("change", renderAttendance);
+
+      document.getElementById("newStudentName").addEventListener("keydown", event => {
+        if (event.key === "Enter") addStudent();
+      });
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
